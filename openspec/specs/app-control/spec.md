@@ -6,6 +6,7 @@ Define instance-scoped automation, bounded console capture, plugin-manager inspe
 ## Requirements
 
 ### Requirement: Instance control protocol
+**ID**: app-control-instance-control-protocol
 Tilr SHALL expose newline-delimited JSON requests on its instance's Unix control socket, with request identifiers echoed in responses and errors returned to the caller.
 
 #### Scenario: Inspect or operate an app
@@ -24,6 +25,7 @@ Tilr SHALL expose newline-delimited JSON requests on its instance's Unix control
 - **THEN** the most recently key window of that app is selected; an app with no window is opened as before
 
 ### Requirement: Bounded console capture
+**ID**: app-control-bounded-console-capture
 Tilr SHALL capture console output only when `control.console_capture` is enabled at launch, buffering up to `control.console` entries (default 500).
 
 #### Scenario: Large console object
@@ -33,6 +35,7 @@ Tilr SHALL capture console output only when `control.console_capture` is enabled
 - **AND** console reads return time/type/text entries oldest first and optionally clear them after retrieval
 
 ### Requirement: Plugin manager control and Git errors
+**ID**: app-control-plugin-manager-control-and-git-errors
 Tilr SHALL statically link the gitpm UniFFI library, support asynchronous service calls with structured `kind`/`message` errors, and expose every gitpm FFI command through Control on the configured plugin workspace, without a plugin-manager UI or page bridge. The existing `plugin-manager` status request SHALL remain read-only.
 
 #### Scenario: Manage web plugins
@@ -60,6 +63,7 @@ Tilr SHALL statically link the gitpm UniFFI library, support asynchronous servic
 - **AND** unknown commands and invalid arguments return clear errors before mutation
 
 ### Requirement: SSH agent forwarding bridge
+**ID**: app-control-ssh-agent-forwarding-bridge
 Tilr SHALL provide page-owned SSH agent streams through `tilrAgent`, forwarding agent requests rather than storing private keys.
 
 #### Scenario: Open and close streams
@@ -69,6 +73,7 @@ Tilr SHALL provide page-owned SSH agent streams through `tilrAgent`, forwarding 
 - **AND** closing a stream prevents later delivery; navigation closes all page-owned streams without forwarding events into the next page
 
 ### Requirement: Native control routing
+**ID**: app-control-native-control-routing
 Tilr SHALL expose plugin inventory and native control services through Control separately from the web message bridge.
 
 #### Scenario: Native request
@@ -77,6 +82,7 @@ Tilr SHALL expose plugin inventory and native control services through Control s
 - **AND** existing browser automation commands route through the native browser provider
 
 ### Requirement: Package replacement integration
+**ID**: app-control-package-replacement-integration
 The app's gitpm service SHALL use the pinned package-manager API for replacement without confirmation, preserving structured incompatibility errors, and SHALL restore the original provider by replacing it with itself.
 
 #### Scenario: Reject an invalid replacement
@@ -94,6 +100,7 @@ The app's gitpm service SHALL use the pinned package-manager API for replacement
 - **AND** the operation requires no confirmation parameter
 
 ### Requirement: Native shell window commands
+**ID**: app-control-native-shell-window-commands
 Control SHALL provide `shell` operations list, open, close, focus and move for native windows independently of page layout windows.
 
 #### Scenario: Manage a duplicate window
@@ -107,6 +114,7 @@ Control SHALL provide `shell` operations list, open, close, focus and move for n
 - **AND** moving a native fullscreen window reports that it must leave fullscreen first; moving a screen-filling desktop window switches it to window mode
 
 ### Requirement: Native layout handoff relay
+**ID**: app-control-native-layout-handoff-relay
 The shell SHALL relay revisioned one-use handoff offers between trusted loaded pages of the same application, bind acknowledgements to the target page, commit successful transfers and cancel on error, expiration or page departure. The bridge SHALL expose only Control socket `shell list` for choosing a target.
 
 #### Scenario: Real-page transfer
@@ -133,6 +141,7 @@ The shell SHALL relay revisioned one-use handoff offers between trusted loaded p
 - **AND** it never replies to an already resolved offer a second time
 
 ### Requirement: Native layout drag handoff relay
+**ID**: app-control-native-layout-drag-handoff-relay
 The shell SHALL park untargeted `handoff.offer` tickets until a valid `handoff.accept` selects another current page of the same app and finite layout coordinates. It MUST bind tickets to their source and use acknowledged handoff after selection. Compatibility offers SHALL expire after ten seconds; native pointer offers SHALL remain valid for the held gesture, with the transaction deadline starting on target selection.
 
 #### Scenario: Park an offer until a drop
@@ -181,6 +190,7 @@ The shell SHALL park untargeted `handoff.offer` tickets until a valid `handoff.a
 - **AND** a later drop cannot claim the consumed ticket
 
 ### Requirement: Native pointer drag takeover
+**ID**: app-control-native-pointer-drag-takeover
 The shell SHALL preserve local header drag until the pointer exits the source native frame, then prepare and snapshot its panel and track the image above other windows. Release over another eligible page SHALL initiate acknowledged handoff. Escape, release elsewhere, snapshot failure or source departure MUST retain the source and remove tracking resources. Asynchronous callbacks SHALL belong to the current gesture.
 
 #### Scenario: Exit and snapshot

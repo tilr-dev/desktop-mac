@@ -6,6 +6,7 @@ Define reproducible completed app/server artifacts, architecture-specific signin
 ## Requirements
 
 ### Requirement: Separate setup build and publication
+**ID**: release-packaging-separate-setup-build-and-publication
 The release workflow SHALL separate credential setup, building, verification and publication in CI, preserving the exact tested artifacts. Local development builds SHALL remain available without a local release publication command.
 
 #### Scenario: CI release
@@ -30,6 +31,7 @@ The release workflow SHALL separate credential setup, building, verification and
 - **THEN** run.sh and the artifact verifier remain available without configuring a local release workflow
 
 ### Requirement: Persistent release numbering
+**ID**: release-packaging-persistent-release-numbering
 CI SHALL allocate monotonically increasing application builds from published appcasts, independently of marketing-version changes and local history.
 
 #### Scenario: CI build allocation
@@ -46,6 +48,7 @@ CI SHALL allocate monotonically increasing application builds from published app
 - **AND** no local reservation, remembered version or last-completed-release file is required or written
 
 ### Requirement: Architecture-specific signed artifacts
+**ID**: release-packaging-architecture-specific-signed-artifacts
 Public app releases SHALL contain two DMGs, arm64 and x86_64, sharing marketing version/build, with no universal packaging option.
 
 #### Scenario: Build public artifacts
@@ -58,6 +61,7 @@ Public app releases SHALL contain two DMGs, arm64 and x86_64, sharing marketing 
 - **AND** AppIcon includes standard/retina sizes and Info.plist identifies it through CFBundleIconFile
 
 ### Requirement: Compact packaging evidence
+**ID**: release-packaging-compact-packaging-evidence
 Release packaging SHALL strip its newly built Swift/server executables before signing, retain diagnostic symbols outside shipped bundles, and record logical artifact sizes.
 
 #### Scenario: Preserve diagnostics
@@ -68,6 +72,7 @@ Release packaging SHALL strip its newly built Swift/server executables before si
 - **AND** receipts marked packaging: 1 trigger architecture audits during verification/publication; existing releases stay byte-identical
 
 ### Requirement: Build switches and preview isolation
+**ID**: release-packaging-build-switches-and-preview-isolation
 The release tools SHALL support explicit build inputs and ad-hoc previews without confusing them with publishable releases.
 
 #### Scenario: Local preview or custom build
@@ -76,6 +81,7 @@ The release tools SHALL support explicit build inputs and ad-hoc previews withou
 - **AND** --swift-disable-sandbox only changes SwiftPM build isolation, --build-package selects package input, --framework selects framework input and --skip-build consumes a successfully compiled matching executable immediately after that build; these do not bypass production signing/notarization requirements
 
 ### Requirement: Bounded timestamp signing retries
+**ID**: release-packaging-bounded-timestamp-signing-retries
 Signing SHALL retry timestamp-service failures on the same file according to release-packaging.json while retaining mandatory secure timestamps.
 
 #### Scenario: Signing failure
@@ -84,6 +90,7 @@ Signing SHALL retry timestamp-service failures on the same file according to rel
 - **AND** certificate/Keychain failures are not retried and exhaustion leaves incomplete artifacts for diagnosis/resume rather than weakening signing
 
 ### Requirement: Verified upstream server artifacts
+**ID**: release-packaging-verified-upstream-server-artifacts
 fetch_server.py SHALL acquire signed and notarized macOS tilrd and tilr from the same upstream GitHub Release, the latest stable tilrd release when it runs, independently from application releases, writing completion receipts only after verification of both executables. Nothing in the repository SHALL pin the server version.
 
 #### Scenario: Acquire and verify pinned server artifacts
@@ -111,6 +118,7 @@ fetch_server.py SHALL acquire signed and notarized macOS tilrd and tilr from the
 - **AND** a different full release number is rejected even when it contains the selected version as a suffix
 
 ### Requirement: Pinned plugin manager release
+**ID**: release-packaging-pinned-plugin-manager-release
 CI and release builds SHALL link the plugin manager from the gitpm GitHub Release named in gitpm.pin, never from gitpm sources. gitpm.pin SHALL name the release tag, the full commit that tag points to and the SHA-256 of the release's universal Apple archive.
 
 #### Scenario: Install the pinned release

@@ -6,6 +6,7 @@ Define the native module ABI, package verification and trust, per-tab sessions a
 ## Requirements
 
 ### Requirement: Independent plugin packages and ABI
+**ID**: native-plugins-independent-plugin-packages-and-abi
 Tilr SHALL load native packages built against the separate SDK, without exposing app Swift types or compiler layouts across the ABI; provider implementations stay outside the app target, generic placement stays in TilrPluginViews, and Chromium is not included.
 
 #### Scenario: Load a module
@@ -16,6 +17,7 @@ Tilr SHALL load native packages built against the separate SDK, without exposing
 - **AND** the `tilrWebViews` and `tilrAudio` aliases and the generic `tilrNative` bridge via `connectNative()` from `tilr/native` remain supported without requiring web-plugin changes
 
 ### Requirement: Verified installation and persistent selection
+**ID**: native-plugins-verified-installation-and-persistent-selection
 Tilr SHALL install immutable, per-architecture plugin versions without modifying the application bundle and select them atomically through active.json.
 
 #### Scenario: Install or roll back
@@ -28,6 +30,7 @@ Tilr SHALL install immutable, per-architecture plugin versions without modifying
 - **AND** a loaded module remains pinned until process exit; installing another binary does not preserve audio across an app restart
 
 ### Requirement: Native code trust policy
+**ID**: native-plugins-native-code-trust-policy
 Tilr SHALL treat native plugins as in-process trusted code and require signed, intact packages, accepting the app's signing team by default.
 
 #### Scenario: Opt into another publisher
@@ -43,6 +46,7 @@ Tilr SHALL treat native plugins as in-process trusted code and require signed, i
 - **AND** enabling an id or granting publisher permission does not install every package
 
 ### Requirement: Session and host isolation
+**ID**: native-plugins-session-and-host-isolation
 Tilr SHALL create a separate native session per window page, keep the main interface WKWebView in the app and embedded browser views in the browser plugin, and retain instance-scoped profile storage identifiers.
 
 #### Scenario: Configure a session
@@ -54,6 +58,7 @@ Tilr SHALL create a separate native session per window page, keep the main inter
 - **AND** closing a window stops only that page’s native resources; navigation and session stop are distinct, and audio survives page navigation
 
 ### Requirement: Trusted message and event delivery
+**ID**: native-plugins-trusted-message-and-event-delivery
 Tilr SHALL accept native web messages only from the trusted top-level app origin, recheck event destinations after navigation and reserve native control services for Control.
 
 #### Scenario: Dispatch a message
@@ -62,6 +67,7 @@ Tilr SHALL accept native web messages only from the trusted top-level app origin
 - **AND** unsubscribe/dispose stops subscriptions; queued events cannot be delivered to another origin after navigation
 
 ### Requirement: Browser adoption after page navigation
+**ID**: native-plugins-browser-adoption-after-page-navigation
 The browser provider SHALL park keyed views for `browser.adopt_grace` seconds (default 10), allowing a returning page to adopt a matching profile without reloading it.
 
 #### Scenario: Adopt a keyed view
@@ -71,6 +77,7 @@ The browser provider SHALL park keyed views for `browser.adopt_grace` seconds (d
 - **AND** mismatched profiles, unkeyed views, expired views, zero grace and session stop dispose the old view
 
 ### Requirement: Browser reporting and automation configuration
+**ID**: native-plugins-browser-reporting-and-automation-configuration
 The browser provider SHALL honor documented defaults for automation and layout without flooding progress updates.
 
 #### Scenario: Configure browser work
@@ -81,6 +88,7 @@ The browser provider SHALL honor documented defaults for automation and layout w
 - **AND** live resize always applies the final size; zero interval applies every change
 
 ### Requirement: Hidden browser discard and restoration
+**ID**: native-plugins-hidden-browser-discard-and-restoration
 The browser provider SHALL optionally release hidden web content after discard_after while preserving its surface identity, profile, proxy lease, URL/title/history and interaction state.
 
 #### Scenario: Discard and restore
@@ -92,6 +100,7 @@ The browser provider SHALL optionally release hidden web content after discard_a
 - **AND** the mouse-transparent picture remains until load finishes or automation_timeout, and remains after failure until a successful load; adopting a discarded view leaves it discarded until shown
 
 ### Requirement: Browser placement and focus
+**ID**: native-plugins-browser-placement-and-focus
 Native view surfaces SHALL apply moves immediately, throttle trailing size changes and correctly mask partial coverage or hide complete coverage by the union of holes.
 
 #### Scenario: Cover and reveal
@@ -101,6 +110,7 @@ Native view surfaces SHALL apply moves immediately, throttle trailing size chang
 - **AND** reveal restores focus only if no other responder took focus meanwhile; removal closes picture-in-picture/fullscreen presentations and pauses media before stopping loading
 
 ### Requirement: Plugin verification and release inventory
+**ID**: native-plugins-plugin-verification-and-release-inventory
 Tilr SHALL support headless `--check-native-plugin PATH` and `--check-native-plugins` and ship all vendor manifests as bootstrap packages in development and release builds.
 
 #### Scenario: Package a public release

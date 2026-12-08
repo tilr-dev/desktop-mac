@@ -6,6 +6,7 @@ Define isolated development probes, native-module verification and the evidence 
 ## Requirements
 
 ### Requirement: Isolated development and regression probes
+**ID**: development-isolated-development-and-regression-probes
 Tilr development SHALL use Swift Package/AppKit without an Xcode project and exercise app behavior in a separate instance.
 
 #### Scenario: Run a check
@@ -24,6 +25,7 @@ Tilr development SHALL use Swift Package/AppKit without an Xcode project and exe
 - **AND** the dirty suffix reflects tracked changes, the source Info.plist remains the `0.0.0-dev` placeholder, and real release versions are assigned by release tooling
 
 ### Requirement: Native plugin verification coverage
+**ID**: development-native-plugin-verification-coverage
 The native plugin workflow SHALL exercise real signed modules through SDK/package tests and the actual application loader, with GUI checks separated from headless checks.
 
 #### Scenario: Validate native extraction
@@ -32,6 +34,7 @@ The native plugin workflow SHALL exercise real signed modules through SDK/packag
 - **AND** --gui requires a logged-in desktop and includes browser/app probes; the JavaScript native bridge is tested in the web repository
 
 ### Requirement: Exact release verification and evidence
+**ID**: development-exact-release-verification-and-evidence
 Release acceptance SHALL verify the actual completed DMGs and distinguish artifact verification, compilation and manual runtime evidence.
 
 #### Scenario: Verify an artifact
@@ -43,6 +46,7 @@ Release acceptance SHALL verify the actual completed DMGs and distinguish artifa
 - **AND** reports state verified URLs, version/build/channel and actual test status, naming a failed command/access boundary rather than claiming notarization, public delivery or GUI success from unit tests
 
 ### Requirement: Private API inventory maintenance
+**ID**: development-private-api-inventory-maintenance
 Development SHALL maintain the documented private API inventory and check guards/fallbacks when macOS changes.
 
 #### Scenario: Review supported systems
@@ -51,6 +55,7 @@ Development SHALL maintain the documented private API inventory and check guards
 - **AND** an unavailable API is not treated as evidence of successful desktop movement, native hover, refresh rate or inspector display
 
 ### Requirement: Specification change authorization on main
+**ID**: development-specification-change-authorization-on-main
 Pull requests into main SHALL pass spec-change using the shared checker and read-only task credential to enforce intake Spec scope and Dan's authorization. PR authorization SHALL run only from the trusted pull_request_target workflow in main, never from candidate code. On merge_group checks_requested, the workflow SHALL report success as spec-change without repeating PR authorization; queue admission requires green PR checks.
 
 #### Scenario: Existing specification is changed without authorization
@@ -178,6 +183,7 @@ Pull requests into main SHALL pass spec-change using the shared checker and read
 - **AND** PR authorization still runs on pull_request_target and fails for unauthorized specification changes
 
 ### Requirement: Specification merge readiness diagnostics on main
+**ID**: development-specification-merge-readiness-diagnostics-on-main
 Before fetching a pull request test merge for specification authorization, the trusted check SHALL read the pull request through the GitHub API with pull-requests read permission. It SHALL distinguish a conflict with main from a pending or stale merge result, and SHALL inspect candidate Git objects without executing candidate code.
 
 #### Scenario: Pull request conflicts with main
@@ -210,6 +216,7 @@ Before fetching a pull request test merge for specification authorization, the t
 - **AND** coverage includes a pending result becoming current, an immediate conflict, a stale API head becoming current, and stale results reaching the deadline
 
 ### Requirement: CI coverage for main and release branches
+**ID**: development-ci-coverage-for-main-and-release-branches
 The CI workflow SHALL run the mac check for pull requests targeting main or release/**, for merge queue groups, for pushes to release/**, on manual dispatch and nightly on main. A push to main SHALL NOT start CI: the merge queue has already checked the merged result.
 
 #### Scenario: Pull request targets a release branch
@@ -233,6 +240,7 @@ The CI workflow SHALL run the mac check for pull requests targeting main or rele
 - **THEN** CI runs the full mac check on main, including the Intel build
 
 ### Requirement: Parallel mac CI jobs with an aggregate mac check
+**ID**: development-parallel-mac-ci-jobs-with-an-aggregate-mac-check
 The CI workflow SHALL run probe, release script tests, native plugin tests, app tests and the Intel (x86_64) build as parallel jobs, and an aggregate job named mac that the main ruleset requires. The mac job SHALL run whatever the other jobs end with and SHALL fail unless each of them succeeded; only the Intel build may be skipped, and only on pull requests. The Intel build SHALL run on every event except pull requests.
 
 #### Scenario: A parallel job fails
@@ -248,6 +256,7 @@ The CI workflow SHALL run probe, release script tests, native plugin tests, app 
 - **THEN** the Intel build runs, and the mac job fails if it was skipped
 
 ### Requirement: Cached SwiftPM builds in CI
+**ID**: development-cached-swiftpm-builds-in-ci
 Each CI job that builds Swift packages SHALL restore SwiftPM's download cache and its `.build` directory, keyed by the job, the runner, the Swift toolchain and the `Package.resolved` files, so a pull request with a warm cache rebuilds only what changed. Nightly, manual and release branch runs SHALL save `.build` under their commit; pull requests and merge queue groups SHALL only restore it.
 
 #### Scenario: Toolchain changes
@@ -259,6 +268,7 @@ Each CI job that builds Swift packages SHALL restore SwiftPM's download cache an
 - **THEN** it saves a new `.build` cache, and later pull requests restore the newest one
 
 ### Requirement: Clean test and probe failures
+**ID**: development-clean-test-and-probe-failures
 Swift test scripts and application probe modes SHALL report failed checks through stderr and exit status 1, without using precondition, preconditionFailure, fatalError or assert to report a failed check.
 
 #### Scenario: Swift test check fails

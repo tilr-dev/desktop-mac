@@ -6,6 +6,7 @@ Define offline bootstrap, ownership, independent authenticated updating and sess
 ## Requirements
 
 ### Requirement: Offline bootstrap and independent updates
+**ID**: local-server-offline-bootstrap-and-independent-updates
 Tilr SHALL bundle unchanged signed/notarized tilrd and tilr executables from the same upstream GitHub Release, the latest stable release when the application is built, and SHALL use one ordinary local tilrd installation shared with the terminal client. The bundled pair SHALL be only a starting point for an absent installation and an offline fallback; its version SHALL NOT limit or select the installed version.
 
 #### Scenario: Find an existing installation
@@ -35,6 +36,7 @@ Tilr SHALL bundle unchanged signed/notarized tilrd and tilr executables from the
 - **THEN** its executable identity starts with tilrd <version> ( and other identities are rejected
 
 ### Requirement: Managed service ownership and configuration
+**ID**: local-server-managed-service-ownership-and-configuration
 Tilr SHALL connect to the ordinary local tilrd on port 7890 using its default state directory and sh.tilr.tilrd launchd service, without maintaining a private daemon copy, private state directory or dev.tilr.server launchd job.
 
 #### Scenario: Install or reconfigure
@@ -48,6 +50,7 @@ Tilr SHALL connect to the ordinary local tilrd on port 7890 using its default st
 - **THEN** no migration of the private service or its state is performed; reinstallation is required
 
 ### Requirement: Explicit server update controls
+**ID**: local-server-explicit-server-update-controls
 Tilr SHALL show the installed tilrd version and an Update tilrd button in Local Server and SHALL update the selected ordinary daemon by running its own update command, which installs the latest tilrd and tilr of the channel configured in server.toml, defaulting to stable. The application SHALL NOT consume a server update feed, compare the daemon with the bundled version or replace installed executables to update them.
 
 #### Scenario: Inspect and check
@@ -74,6 +77,7 @@ Tilr SHALL show the installed tilrd version and an Update tilrd button in Local 
 - **THEN** the application rechecks the actual installed and running versions and protocol before reporting readiness
 
 ### Requirement: Removal preserves user state
+**ID**: local-server-removal-preserves-user-state
 Tilr SHALL preserve ordinary daemon user state, sessions, token and logs when local-server support is disabled or removal is requested, and SHALL use the application installation marker to distinguish an application-installed daemon from a pre-existing installation. A matching marker SHALL authorize daemon removal only after the user confirms Remove Local Server; an unmarked installation SHALL require explicit user consent.
 
 #### Scenario: Disable or remove
@@ -102,6 +106,7 @@ Tilr SHALL preserve ordinary daemon user state, sessions, token and logs when lo
 - **AND** independently installed clients and ordinary daemon state, token, logs and existing running sessions remain untouched
 
 ### Requirement: Trusted credential delivery
+**ID**: local-server-trusted-credential-delivery
 Tilr SHALL provide ordinary local-server credentials obtained through tilr token only to its trusted top-level app page while preserving remote profiles and defaults.
 
 #### Scenario: Request credentials
@@ -111,6 +116,7 @@ Tilr SHALL provide ordinary local-server credentials obtained through tilr token
 - **AND** external site folders require their rebuilt server plugin; no web-site updater is introduced
 
 ### Requirement: Protocol one application distribution
+**ID**: local-server-protocol-one-application-distribution
 The application distribution SHALL support server protocol 1, declared by TilrServerProtocolVersion in its signed Info.plist, and SHALL reject servers with other protocol versions. Protocol SHALL be the only compatibility condition between the application and tilrd.
 
 #### Scenario: Install and update a protocol one server
@@ -124,6 +130,7 @@ The application distribution SHALL support server protocol 1, declared by TilrSe
 - **AND** a latest stable server of protocol 0 or 2 stops packaging when app metadata specifies protocol 1
 
 ### Requirement: Uninstall Tilr…
+**ID**: local-server-uninstall-tilr
 Tilr SHALL offer Uninstall Tilr… in its application menu. After application-uninstall confirmation it SHALL apply the same marker and consent policy to tilrd, stop application-owned resources, clean application-owned data, move its application bundle to Trash, and quit.
 
 #### Scenario: Uninstall with an application-installed daemon
