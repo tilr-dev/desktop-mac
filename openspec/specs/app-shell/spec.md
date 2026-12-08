@@ -6,6 +6,7 @@ Define the native window, app switching, command palette and verified desktop pl
 ## Requirements
 
 ### Requirement: Command palette and native menus
+**ID**: app-shell-command-palette-and-native-menus
 Tilr SHALL expose configurable commands through a palette and native menu shortcuts while preserving normal text input to the page.
 
 #### Scenario: Find and run a command
@@ -16,6 +17,7 @@ Tilr SHALL expose configurable commands through a palette and native menu shortc
 - **AND** native Edit actions allow cmd+c/cmd+v in WebKit; shortcuts use menus so unbound keys reach the terminal
 
 ### Requirement: Desktop placement
+**ID**: app-shell-desktop-placement
 Tilr SHALL offer per-window all-desktops and next-desktop commands with guarded private WindowServer operations and confirmation of desktop moves.
 
 #### Scenario: Desktop move cannot be confirmed
@@ -24,6 +26,7 @@ Tilr SHALL offer per-window all-desktops and next-desktop commands with guarded 
 - **AND** unsupported private APIs leave their dependent feature unavailable
 
 ### Requirement: First click in an inactive window
+**ID**: app-shell-first-click-in-an-inactive-window
 A press in an inactive Tilr window SHALL activate the window and reach the page under it as an ordinary mousedown, without a separate activating click.
 
 #### Scenario: Drag a layout window's header from an inactive window
@@ -36,6 +39,7 @@ A press in an inactive Tilr window SHALL activate the window and reach the page 
 - **AND** this holds for the page view made after an app change replaces the previous one
 
 ### Requirement: Native application windows
+**ID**: app-shell-native-application-windows
 Tilr SHALL maintain a persistent set of native windows, each with a stable host UUID and one full runtime page for one configured application, allowing multiple windows of the same application with shared instance website storage.
 
 #### Scenario: Create and switch application windows
@@ -66,6 +70,7 @@ Tilr SHALL maintain a persistent set of native windows, each with a stable host 
 - **AND** a header click reaches page controls and the window accepts keyboard focus
 
 ### Requirement: Runtime host identity
+**ID**: app-shell-runtime-host-identity
 Tilr SHALL expose immutable `window.__tilrHost` metadata containing `host` as the native window's stable UUID string and `primary` as a boolean to its main runtime page before page scripts execute. The runtime SHALL use the stable `main` host identity when native metadata is absent in a standalone browser.
 
 #### Scenario: Independent pages share application storage

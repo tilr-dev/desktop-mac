@@ -6,6 +6,7 @@ Define local app selection, custom origins, file responses and reload behavior f
 ## Requirements
 
 ### Requirement: App source selection and isolated origins
+**ID**: site-serving-app-source-selection-and-isolated-origins
 Tilr SHALL load local app folders under distinct `tilr://<name>/` origins, or a single development URL supplied by `--url URL` or `TILR_URL`.
 
 #### Scenario: Select folders
@@ -25,6 +26,7 @@ Tilr SHALL load local app folders under distinct `tilr://<name>/` origins, or a 
 - **AND** the user drags Tilr from the DMG into Applications and launches that copy; the welcome page explains loading a custom index.html folder and preserves site/apps/--site/--url choices
 
 ### Requirement: Local asset serving
+**ID**: site-serving-local-asset-serving
 Tilr SHALL serve local app files with MIME types, directory indexes and extensionless SPA fallback while rejecting parent-directory traversal components.
 
 #### Scenario: Request a local path
@@ -35,6 +37,7 @@ Tilr SHALL serve local app files with MIME types, directory indexes and extensio
 - **AND** disk reads run off the main queue and stopped WebKit scheme tasks receive no subsequent callbacks
 
 ### Requirement: Site reload and page lifecycle
+**ID**: site-serving-site-reload-and-page-lifecycle
 Tilr SHALL watch loaded app folders and refresh changed content without mixing page navigation state or leaking page-owned resources.
 
 #### Scenario: Source changes

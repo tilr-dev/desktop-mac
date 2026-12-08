@@ -6,6 +6,7 @@ Define verified immutable app/server publication, update compatibility, delta ge
 ## Requirements
 
 ### Requirement: Credential preflight and secret handling
+**ID**: release-publishing-credential-preflight-and-secret-handling
 Release tools SHALL use existing authorized CI credentials without printing secrets, storing them in Git, creating replacement certificates to bypass restrictions or changing blanket key permissions.
 
 #### Scenario: Check release access
@@ -22,6 +23,7 @@ Release tools SHALL use existing authorized CI credentials without printing secr
 - **AND** its public key, derived from the file, must equal the configured public key before publication
 
 ### Requirement: Immutable publication with feed last
+**ID**: release-publishing-immutable-publication-with-feed-last
 Publication SHALL run only through the CI release coordinator; stable SHALL require the stable tag vX.Y.Z pushed by Dan using bin/release, with no emergency flag or environment override. App publication SHALL validate completed receipts and exact artifacts, upload immutable downloads first and change feeds only after public verification.
 
 #### Scenario: Publish a pair
@@ -42,6 +44,7 @@ Publication SHALL run only through the CI release coordinator; stable SHALL requ
 - **AND** stable publication remains gated by the shared workflow reporting a nonempty tag and is_rc=false from a stable tag push
 
 ### Requirement: Verified resume and downloads evidence
+**ID**: release-publishing-verified-resume-and-downloads-evidence
 Publication SHALL resume idempotently only from completed artifacts matching the requested metadata and publicly verified bytes.
 
 #### Scenario: Partial publication
@@ -51,6 +54,7 @@ Publication SHALL resume idempotently only from completed artifacts matching the
 - **AND** website code/deployment is unchanged; download buttons use verified URLs for both architectures with an About This Mac hint, never proposed URLs presented as live
 
 ### Requirement: Bounded verified app deltas
+**ID**: release-publishing-bounded-verified-app-deltas
 The app publisher SHALL generate at most maximum_deltas previous-source patches (default two, zero disables) without removing the full DMG fallback.
 
 #### Scenario: Generate or omit patches
@@ -64,6 +68,7 @@ The app publisher SHALL generate at most maximum_deltas previous-source patches 
 - **THEN** the publication is full-only
 
 ### Requirement: Independent signed server publication
+**ID**: release-publishing-independent-signed-server-publication
 Desktop release tools SHALL NOT publish an app-managed server feed or server update binaries. Server acquisition SHALL remain independent of Sparkle app publication.
 
 #### Scenario: Publish a completed server
@@ -78,6 +83,7 @@ Desktop release tools SHALL NOT publish an app-managed server feed or server upd
 - **AND** resume leaves previously published feeds unchanged; dismissing the prompt does not mark the version skipped, and installation still requires consent
 
 ### Requirement: Application updater lifecycle and consent
+**ID**: release-publishing-application-updater-lifecycle-and-consent
 Release apps SHALL use Sparkle pinned to 2.10.0 in Package.swift/Package.resolved and SPUStandardUpdaterController with the native “Check for Updates…” menu, retain the AppUpdates target/delegate and start Sparkle after the main window, with hourly checks, preferences and visible update attention.
 
 #### Scenario: Present an update
@@ -108,6 +114,7 @@ Release apps SHALL use Sparkle pinned to 2.10.0 in Package.swift/Package.resolve
 - **AND** subsequent fresh appcast checks use the stable feed; switching the preference does not cancel the prepared installer
 
 ### Requirement: Release from CI
+**ID**: release-publishing-release-from-ci
 The Release workflow SHALL run automatically on pushes to release/** and stable vX.Y.Z tags (excluding v*-rc.*), use the pinned shared release workflow, and build, sign, notarize and publish both app architectures as release candidates to beta or stable releases from stable tags on GitHub-hosted macOS. Each key SHALL remain only in the job that uses it. Dan pushing the stable tag through bin/release SHALL be the release approval.
 
 #### Scenario: Run a CI release
@@ -162,6 +169,7 @@ The Release workflow SHALL run automatically on pushes to release/** and stable 
 - **AND** multiple pushes arriving faster than a release build are not supported
 
 ### Requirement: Stable publication preflight
+**ID**: release-publishing-stable-publication-preflight
 Stable CI publication SHALL stop before any CDN upload, feed change or GitHub Release mutation if the stable release already has assets or the selected build is older than a published build or conflicts with the bytes already published for that build. The same build with the same verified bytes SHALL be resumable after partial publication. Both completed receipts SHALL be validated before any publication, and GitHub DMG paths SHALL come from their validated manifests.
 
 #### Scenario: Stable release already published
@@ -185,6 +193,7 @@ Stable CI publication SHALL stop before any CDN upload, feed change or GitHub Re
 - **AND** a newer published build or conflicting bytes stops the repeated job before any CDN, appcast or GitHub Release mutation
 
 ### Requirement: Release identity in the update panel
+**ID**: release-publishing-release-identity-in-the-update-panel
 The About / Check for Updates panel SHALL show the full tagged version for installed and available releases independently of Sparkle's numeric version and build comparison.
 
 #### Scenario: Display a release candidate
