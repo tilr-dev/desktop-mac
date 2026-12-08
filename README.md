@@ -10,6 +10,8 @@ The open window set is saved atomically in `windows.json` in the instance's conf
 
 `window:` settings provide defaults for new windows; reloading configuration preserves existing window state. Legacy `switch.duration`, `switch.easing`, `switch.preload` and Control `slide` inputs remain accepted; switching native windows is immediate and there are no hidden app tabs to preload.
 
+When you launch Tilr.app with `TILR_CONFIG`, it selects the app's configuration folder. **Local Server → Update tilrd** uses the daemon's configuration lookup, including `TILR_CONFIG_DIR` when set. The app keeps its `TILR_CONFIG` out of the subprocess environment.
+
 For an isolated development instance, use `./run.sh --test`. `./run.sh --test --probe` exercises page plumbing, native providers, independent duplicate windows, workspace restoration, geometry, menus and desktop movement. It never restarts the production instance. The native-plugin harness also runs the probes in a temporary signed bundle with `python3 scripts/test_native_plugins.py --gui`.
 
 Test scripts and application probes must report failed checks without deliberate traps: do not use `precondition`, `preconditionFailure`, `fatalError` or `assert` for failures. Swift scripts share `scripts/TestSupport.swift`: `expect`/`fail` write `FAIL <file>:<line>: <message>` to stderr and exit with status 1. Include that helper when compiling a script. Probes use `ProbeCheck` to write their probe prefix and diagnostic to stderr, clean up instance state and exit with status 1. Python runners must preserve stderr and reject unsuccessful exits so local checks and CI remain red. Product invariants are separate from test checks.

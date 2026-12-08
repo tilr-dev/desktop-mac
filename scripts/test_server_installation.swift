@@ -6,6 +6,18 @@ import Darwin
         do { try run() } catch { fail("Unexpected error: \(error)") }
     }
 
+    static func setEnvironment(_ name: String, _ value: String) -> () -> Void {
+        let previous = ProcessInfo.processInfo.environment[name]
+        expect(setenv(name, value, 1) == 0)
+        return {
+            if let previous {
+                expect(setenv(name, previous, 1) == 0)
+            } else {
+                expect(unsetenv(name) == 0)
+            }
+        }
+    }
+
     static func run() throws {
         let fm = FileManager.default
         let temp = fm.temporaryDirectory.appendingPathComponent("tilr-install-test-\(UUID().uuidString)")
@@ -141,9 +153,13 @@ import Darwin
         let updateRoot = base(updater)
         let externalUpdater = updateRoot.appendingPathComponent("external/tilrd")
         let updateVersion = updateRoot.appendingPathComponent("installed-version")
-        let updateConfig = updateRoot.appendingPathComponent("server.toml")
+        let appConfig = updateRoot.appendingPathComponent("App Config")
+        let serverConfig = updateRoot.appendingPathComponent("Server Config")
+        let updateConfig = serverConfig.appendingPathComponent("server.toml")
         let updateFailure = updateRoot.appendingPathComponent("fail-update")
         let updateLog = updateRoot.appendingPathComponent("update-commands")
+        try fm.createDirectory(at: appConfig, withIntermediateDirectories: false)
+        try fm.createDirectory(at: serverConfig, withIntermediateDirectories: false)
         try Data("0.9.0-old\n".utf8).write(to: updateVersion)
         try executable(externalUpdater, """
         if [ "$1" = --version ]; then echo "tilrd $(cat '\(updateVersion.path)') (macos-aarch64)"; exit; fi
@@ -151,7 +167,9 @@ import Darwin
         test "$#" = 1
         test "$1" = update
         if [ -f '\(updateFailure.path)' ]; then echo 'download rejected by daemon' >&2; exit 7; fi
-        case "$(cat '\(updateConfig.path)' 2>/dev/null || true)" in
+        config="${TILR_CONFIG:-${TILR_CONFIG_DIR:?}/server.toml}"
+        if [ -d "$config" ]; then echo "Is a directory: $config" >&2; exit 8; fi
+        case "$(cat "$config" 2>/dev/null || true)" in
         ''|'update_channel = "stable"') echo 0.9.1-stable > '\(updateVersion.path)' ;;
         'update_channel = "beta"') echo 1.1.0-rc.2 > '\(updateVersion.path)' ;;
         *) exit 9 ;;
@@ -176,10 +194,17 @@ import Darwin
         try fm.removeItem(at: updateFailure)
         let beforeUpdateCommands = commands(updater)
         // Successful updates report the actual installed version, whatever the bundle holds.
-        let stableVersion = try updater.update()
-        expect(stableVersion == "0.9.1-stable")
-        try Data("update_channel = \"beta\"\n".utf8).write(to: updateConfig)
-        expect(try updater.update() == "1.1.0-rc.2")
+        do {
+            let restoreAppConfig = setEnvironment("TILR_CONFIG", appConfig.path)
+            defer { restoreAppConfig() }
+            let restoreServerConfig = setEnvironment("TILR_CONFIG_DIR", serverConfig.path)
+            defer { restoreServerConfig() }
+            expect(ProcessInfo.processInfo.environment["TILR_CONFIG"] == appConfig.path)
+            let stableVersion = try updater.update()
+            expect(stableVersion == "0.9.1-stable")
+            try Data("update_channel = \"beta\"\n".utf8).write(to: updateConfig)
+            expect(try updater.update() == "1.1.0-rc.2")
+        }
         let updateCommands = try String(contentsOf: updateLog, encoding: .utf8).split(separator: "\n").map(String.init)
         expect(updateCommands == ["\(externalUpdater.path) update", "\(externalUpdater.path) update", "\(externalUpdater.path) update"])
         expect(commands(updater) == beforeUpdateCommands)
