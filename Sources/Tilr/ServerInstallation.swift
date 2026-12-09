@@ -109,8 +109,11 @@ struct ServerInstallation {
         process.arguments = args
         process.standardOutput = file
         process.standardError = file
-        // Use the ordinary CLI defaults, including user state and runtime configuration.
-        process.environment = ProcessInfo.processInfo.environment
+        // TILR_CONFIG names the app's config directory here and a server TOML file in tilrd.
+        // Preserve the daemon's own defaults, including TILR_CONFIG_DIR.
+        var environment = ProcessInfo.processInfo.environment
+        environment.removeValue(forKey: "TILR_CONFIG")
+        process.environment = environment
         let ended = DispatchSemaphore(value: 0)
         process.terminationHandler = { _ in ended.signal() }
         try process.run()

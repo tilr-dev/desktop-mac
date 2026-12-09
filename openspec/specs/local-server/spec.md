@@ -150,3 +150,11 @@ Tilr SHALL offer Uninstall Tilr… in its application menu. After application-un
 #### Scenario: Drag the application to Trash
 - **WHEN** the user moves the application bundle to Trash outside Uninstall Tilr…
 - **THEN** the shared tilrd continues running without an application deletion hook
+
+### Requirement: Daemon subprocesses use the daemon configuration lookup
+**ID**: local-server-daemon-subprocesses-use-the-daemon-configuration-lookup
+Tilr SHALL omit the app's `TILR_CONFIG` from the daemon subprocess environment, while preserving the daemon's `TILR_CONFIG_DIR` when set.
+
+#### Scenario: Update with an app configuration directory
+- **WHEN** Tilr is launched with `TILR_CONFIG` naming a directory and runs `tilrd update`
+- **THEN** the updater uses its daemon configuration lookup with no app configuration directory override
