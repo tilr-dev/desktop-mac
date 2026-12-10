@@ -33,12 +33,6 @@ class CIReleaseIntegration(unittest.TestCase):
         self.executable('curl', '''import json, os, pathlib, sys
 root = pathlib.Path(os.environ['FIXTURE_ROOT'])
 args = sys.argv[1:]
-from urllib.parse import urlsplit
-remote = root / 'cdn' / urlsplit(args[-1]).path.lstrip('/')
-if remote.is_file():
-    pathlib.Path(args[args.index('-o') + 1]).write_bytes(remote.read_bytes())
-    print('200', end='')
-    sys.exit(0)
 entry = json.loads((root / 'feeds').read_text())[args[-1]]
 if entry.get('exit'):
     sys.exit(entry['exit'])
