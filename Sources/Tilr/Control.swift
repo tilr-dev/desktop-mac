@@ -49,6 +49,8 @@ import WebKit
 /// require host; `move` requires host and frame. Frames are AppKit screen points (bottom-left
 /// origin), with finite coordinates and positive sizes. Move leaves desktop fullscreen for
 /// window mode; native fullscreen must be exited first. Focus does not activate Tilr.
+/// If `shell close` closes the last native window, Tilr quits and closes its Control socket.
+/// Subsequent requests cannot connect until Tilr starts again.
 /// Every command takes `"host"` (stable native UUID), `"app"` and `"id"` (echoed).
 /// Host selects an exact page; unknown hosts and mismatching apps fail. Without host, app
 /// selects its most recently key window (or opens one); omitted app uses the key host.
