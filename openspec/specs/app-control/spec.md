@@ -112,6 +112,9 @@ Control SHALL provide `shell` operations list, open, close, focus and move for n
 - **THEN** the existing window is closed, focused without activating the application, or placed at the required frame; other hosts are unaffected
 - **AND** missing or invalid arguments return errors without creating or modifying a window
 - **AND** moving a native fullscreen window reports that it must leave fullscreen first; moving a screen-filling desktop window switches it to window mode
+- **WHEN** `shell close` closes the last native window
+- **THEN** Tilr quits and closes its Control socket
+- **AND** subsequent requests cannot connect until Tilr starts again
 
 ### Requirement: Native layout handoff relay
 **ID**: app-control-native-layout-handoff-relay
