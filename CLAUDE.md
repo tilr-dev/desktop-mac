@@ -1,5 +1,9 @@
 # Tilr for Mac
 
+The Python scripts in this repository require Python 3.12 or later. Check
+`python3 --version` before running them. In particular, `scripts/fetch_gitpm.py`
+uses the `tarfile` data extraction filter when unpacking gitpm.
+
 WKWebView shell: one window, a tab per app from the config (no tab bar, switched by shortcut),
 each a folder served as `tilr://<name>/`.
 Tabs are lazy: an app's page, folder watcher and native providers start when it is first
